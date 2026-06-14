@@ -119,4 +119,15 @@ Implementado: 6 módulos + onboarding, meditación a la medida, escenas SVG, TTS
 Vercel (chat+TTS), racha, informe PDF, recordatorio local, error boundary, iconos de marca.
 
 Pendiente (depende del dueño): claves de API/TTS, grabar audios humanos, revisión clínica del copy,
-validación del NPQ en español. Futuro técnico: Web Push (recordatorio con app cerrada), sync cifrada.
+validación del NPQ en español.
+
+### Futuro técnico (cuando escale)
+
+- **Web Push:** recordatorio diario funcional aunque la app esté cerrada
+- **Sync cifrada:** sincronizar diario entre dispositivos
+- **Prometheus + Grafana** (>1000 users):
+  - Endpoint `/api/metrics` en formato Prometheus
+  - Monitorear: duración chat IA, tasa de errores, uso IndexedDB
+  - Alertas: si chat tarda >5s, si Web Push falla, si endpoints caen
+  - Dashboard Grafana para diagnosticar lentitudes en producción
+  - Registrar en `api/metrics.js` (serverless Vercel)
